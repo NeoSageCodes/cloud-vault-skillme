@@ -1,0 +1,111 @@
+[
+  {
+    "id": 1,
+    "title": "A backend",
+    "type": "note",
+    "content": "Backend is not for the weak",
+    "tags": [
+      "joke"
+    ]
+  },
+  {
+    "id": 2,
+    "title": "LinkedIn",
+    "type": "link",
+    "content": "https://linkedin.com",
+    "tags": [
+      "network"
+    ]
+  },
+  {
+    "id": 3,
+    "title": "WhatsApp",
+    "type": "link",
+    "content": "https://whatsapp.com",
+    "tags": [
+      "communication"
+    ]
+  },
+  {
+    "id": 4,
+    "title": "Frontend",
+    "type": "note",
+    "content": "Never trust your frontend",
+    "tags": [
+      "joke"
+    ]
+  },
+  {
+    "id": 5,
+    "title": "Hackathon",
+    "type": "note",
+    "content": "E remain small make person faint on top fieldwork",
+    "tags": [
+      "joke"
+    ]
+  },
+  {
+    "id": 7,
+    "title": "Express docs",
+    "type": "link",
+    "content": "https://expressjs.com"
+  },
+  {
+    "id": 8,
+    "title": "My study note",
+    "type": "note",
+    "content": "Revise middleware",
+    "tags": [
+      "study"
+    ]
+  },
+  {
+    "id": 9,
+    "title": "My study plan",
+    "type": "note",
+    "content": "Revise joi"
+  },
+  {
+    "id": 10,
+    "title": "My study plan",
+    "type": "note",
+    "content": "Revise joi",
+    "tags": [
+      "study"
+    ]
+  },
+  {
+    "id": 11,
+    "title": "My study journey",
+    "type": "note",
+    "content": "Revise JavaScript",
+    "tags": [
+      "study"
+    ]
+  },
+  {
+    "id": 12,
+    "title": "My study obstacles",
+    "type": "note",
+    "content": "No light",
+    "tags": [
+      "problem"
+    ]
+  },
+  {
+    "id": 13,
+    "title": "My study obstacles",
+    "type": "note",
+    "content": "No data",
+    "tags": [
+      "problem",
+      "cassala"
+    ]
+  },
+  {
+    "id": 14,
+    "title": "Compatible object-oriented interface",
+    "type": "note",
+    "content": "content-based"
+  }
+]
