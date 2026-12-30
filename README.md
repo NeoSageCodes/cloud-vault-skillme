@@ -1,19 +1,34 @@
 # CloudVault API
 
-A REST API built with Node.js and Express that serves vault items (notes and links) from an in-memory array. This is the Week 1 task of the SkillMe Backend Engineer internship.
+A REST API built with Node.js and Express for managing vault items (notes and links). Built as part of the SkillMe Backend Engineer internship.
 
 ## Features
 
-- Retrieve all vault items
-- Retrieve a single item by ID
-- Filter items by type (`note` or `link`)
+- Create, read, update and delete items
+- Filter items by type or tag
 - View the number of notes and links
-- Error response for items that do not exist
+- Input validation with clear error messages
+- Custom request logger
+- Data saved to a JSON file, so it survives server restarts
 
 ## Tech Stack
 
 - Node.js
 - Express
+- File system (`fs`) for JSON storage
+
+## Project Structure
+
+```
+├── middleware/
+│   ├── logger.js
+│   └── validation.js
+├── routes/
+│   └── items.js
+├── controller.js
+├── database.json
+└── server.js
+```
 
 ## Getting Started
 
@@ -24,8 +39,8 @@ Node.js and npm installed.
 ### Installation
 
 ```bash
-git clone https://github.com/NeoSageCodes/cloud-vault-skillme.git
-cd cloud_vault_skillme
+git clone <your-repository-url>
+cd <your-repository-folder>
 npm install
 ```
 
@@ -39,38 +54,55 @@ The server runs at `http://localhost:3000`.
 
 ## API Endpoints
 
-| Method | Endpoint | Description |
-|---|---|---|
-| GET | `/` | Confirms the API is running |
-| GET | `/api/items` | Returns all items |
-| GET | `/api/items/:id` | Returns one item by ID |
-| GET | `/api/items?type=note` | Returns only notes |
-| GET | `/api/items?type=link` | Returns only links |
-| GET | `/api/stats` | Returns the count of notes and links |
+| Method | Endpoint | Description | Success |
+|---|---|---|---|
+| GET | `/` | Confirms the API is running | 200 |
+| GET | `/api/items` | Returns all items | 200 |
+| GET | `/api/items/:id` | Returns one item | 200 |
+| GET | `/api/items?type=note` | Filters by type (`note` or `link`) | 200 |
+| GET | `/api/items?tag=study` | Filters by tag | 200 |
+| GET | `/api/stats` | Counts notes and links | 200 |
+| POST | `/api/items` | Creates an item | 201 |
+| PUT | `/api/items/:id` | Updates an item | 200 |
+| DELETE | `/api/items/:id` | Deletes an item | 200 |
 
-## Example Responses
+## Request Body
 
-`GET /api/items/1`
-
-```json
-{
-  "message": "Item found",
-  "data": {
-    "id": 1,
-    "title": "A backend",
-    "type": "note",
-    "content": "Backend is not for the weak"
-  }
-}
-```
-
-`GET /api/items/999` (status 404)
+Used by `POST` and `PUT`:
 
 ```json
 {
-  "error": "Item not found"
+  "title": "Express docs",
+  "type": "link",
+  "content": "https://expressjs.com",
+  "tags": ["study"]
 }
 ```
+
+### Validation Rules
+
+| Field | Rule |
+|---|---|
+| `title` | Required, under 100 characters |
+| `type` | Required, `note` or `link` |
+| `content` | Required for links and must start with `http` or `https` |
+| `tags` | Optional array, set when creating an item |
+
+## Error Responses
+
+| Status | Meaning |
+|---|---|
+| 400 | Invalid input |
+| 404 | Item not found, or no items match the filter |
+| 500 | Server error |
+
+## Logging
+
+Each request's time, URL and method are logged.
+
+## Testing
+
+The API was tested with Postman. The exported collection is included in this repository.
 
 ## Author
 
