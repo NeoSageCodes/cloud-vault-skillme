@@ -39,8 +39,8 @@ Node.js and npm installed.
 ### Installation
 
 ```bash
-git clone <your-repository-url>
-cd <your-repository-folder>
+git clone https://github.com/NeoSageCodes/cloud-vault-skillme.git
+cd cloud_vault_skillme
 npm install
 ```
 
